@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package api;
+
+// Simple HTTP-like API service
+service ApiService {
+  // GET /users/{id}
+  rpc GetUser (GetUserRequest) returns (UserResponse) {}
+  
+  // POST /users
+  rpc CreateUser (CreateUserRequest) returns (UserResponse) {}
+  
+  // GET /users
+  rpc ListUsers (ListUsersRequest) returns (ListUsersResponse) {}
+  
+  // GET /health
+  rpc HealthCheck (HealthCheckRequest) returns (HealthCheckResponse) {}
+}
+
+// Request/Response messages for GetUser
+message GetUserRequest {
+  int32 user_id = 1;
+}
+
+// Request/Response messages for CreateUser
+message CreateUserRequest {
+  string name = 1;
+  string email = 2;
+}
+
+// Request/Response messages for ListUsers
+message ListUsersRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+}
+
+message ListUsersResponse {
+  repeated User users = 1;
+  int32 total_count = 2;
+}
+
+// Request/Response messages for HealthCheck
+message HealthCheckRequest {}
+
+message HealthCheckResponse {
+  string status = 1;
+  string message = 2;
+}
+
+// Common User message
+message User {
+  int32 id = 1;
+  string name = 2;
+  string email = 3;
+  int64 created_at = 4;
+}
+
+message UserResponse {
+  User user = 1;
+  string message = 2;
+}

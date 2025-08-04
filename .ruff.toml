@@ -1,0 +1,11 @@
+line-length = 88
+target-version = "py38"
+exclude = [
+    "src/generated/",
+    "src/generated/*",
+    "**/generated/**",
+]
+
+[lint]
+select = ["E", "F", "I", "N", "W"]
+ignore = ["N802"]  # Allow function names to match gRPC conventions
